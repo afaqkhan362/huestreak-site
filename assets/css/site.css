@@ -450,6 +450,8 @@ code { background: color-mix(in srgb, var(--text) 10%, transparent); padding: 0.
 }
 .store-chip small { display: block; color: var(--text-faint); font-weight: var(--fw-semibold); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .fine { color: var(--text-faint); font-size: var(--fs-sm); }
+.price-line { font-size: var(--fs-lg); color: var(--text-muted); margin-bottom: var(--s-2); }
+.price-line b { color: var(--text); }
 
 .phone {
   position: relative; margin: 0; width: min(100%, 300px); margin-inline: auto; border-radius: 46px; padding: 9px; background: #05050c;
