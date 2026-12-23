@@ -1,7 +1,7 @@
 // The board you can see and play. Draws a grid from engine.js tiles, handles drag input, and animates clears, gravity and refills.
 // All colours come from CSS (theme variables); this file never touches a colour.
-import { canExtend, joinable, MIN_CHAIN } from './engine.js?v=69b6d84f';
-import { tileArt } from './tile-art.js?v=69b6d84f';
+import { canExtend, joinable, MIN_CHAIN } from './engine.js?v=b6b7f2e9';
+import { tileArt } from './tile-art.js?v=b6b7f2e9';
 
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep = (ms) => new Promise((r) => setTimeout(r, reduceMotion() ? Math.min(ms, 30) : ms));
@@ -24,8 +24,8 @@ export class Board {
     this.path = [];
     this.selecting = false;
     this.busy = false;
-    this.marks = new Set();           // ids of tiles marked for the next surge (amber ring)
-    this.bombMarks = new Set();       // the marked tiles that will become a hazard bomb instead of a brick (red ring)
+    this.marks = new Set();           // ids of tiles marked for the next surge (a white dashed ring)
+    this.bombMarks = new Set();       // the marked tiles that will become a hazard bomb instead of a brick (the same ring plus a small bomb)
 
     el.classList.add('board');
     el.setAttribute('role', 'img');

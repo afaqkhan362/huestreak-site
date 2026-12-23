@@ -2,10 +2,10 @@
 // The same script runs headlessly in tests (simulate), so an illegal path or a wrong claim fails the build instead of confusing a visitor.
 //
 // Tile tokens: R B G Y P = coloured tile, # brick, #1 cracked brick, b3R bomb (fuse 3) red, gR8 gold bomb (8 s) red, W rainbow.
-// A trailing * marks a tile for the next surge (amber ring), e.g. R*.
+// A trailing * marks a tile for the next surge (a white dashed ring), e.g. R*.
 // Steps: { scene }  { wait }  { drag: [[row, col], ...], release? }  { release }  { tick: seconds }  { shuffleTo: rows }  { surge: true }   each with a caption.
 
-import { gridFromRows, makeIds, applyChain, tickGold, canExtend, hasMove, shuffleColors, mulberry32 } from './engine.js?v=69b6d84f';
+import { gridFromRows, makeIds, applyChain, tickGold, canExtend, hasMove, shuffleColors, mulberry32 } from './engine.js?v=b6b7f2e9';
 
 const COLOR = { R: 1, B: 2, G: 3, Y: 4, P: 5 };
 
@@ -54,7 +54,7 @@ export const DEMOS = {
   surge: {
     label: 'Surge: beat the board clock',
     script: [
-      { scene: { rows: ['R* R R B', 'G B* G B', 'B G Y G'], refill: 'RBG' }, caption: 'Amber rings mark what the next surge will turn into bricks', wait: 1900 },
+      { scene: { rows: ['R* R R B', 'G B* G B', 'B G Y G'], refill: 'RBG' }, caption: 'Dashed rings mark what the next surge will turn into bricks', wait: 1900 },
       { drag: [[0, 0], [0, 1], [0, 2]], caption: 'Chain a marked tile to defend it', release: true },
       { surge: true, caption: 'The clock hits zero: a surge!' },
       { wait: 1900, caption: 'The tile you left alone is a brick, the colours are new' },
